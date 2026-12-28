@@ -1,426 +1,585 @@
 export const HOODS = {
-  "Kasarani": [
-    "Seasons",
-    "Car Wash",
-    "Clayworks",
-    "TRM Drive",
-    "Hunters",
-    "Santon",
-    "Maternity",
-    "Stima",
-    "Kasarani-Mwiki Road",
-    "Maji Mazuri",
-    "Gitari Marigo",
-    "Mwiki Terminus"
-  ],
-  "Roysambu": [
-    "TRM Area",
-    "Lumumba",
-    "Two Rivers Adjacent Zones",
-    "Kamiti Road",
-    "Allied",
-    "Haraka",
-    "Gathigo"
-  ],
-  "Githurai 44": [
-    "Kwa Do",
-    "Climax",
-    "Sunrise",
-    "Jacaranda",
-    "Kiamumbi Border"
-  ],
-  "Githurai 45": [
-    "Progressive",
-    "Kona",
-    "Mwihoko Border",
-    "Roundabout Area"
-  ],
-  "Kahawa Sukari": [
-    "Avenue First to Seventh",
-    "Quickmart Area",
-    "Sukari Presbyterian"
-  ],
-  "Kahawa West": [
-    "Railway",
-    "Kwa Ingo",
-    "Kamiti Corner",
-    "Congoni"
-  ],
-  "Kahawa Wendani": [
-    "Maguna's Area",
-    "Matopeni",
-    "Clean Shelf Area"
-  ],
-  "Ruaraka": [
-    "Baba Dogo",
-    "Utalii",
-    "Mathare North",
-    "Garden City Area"
-  ],
-  "Kilimani": [
-    "Yaya Centre Area",
-    "Dennis Pritt",
-    "Lenana Road",
-    "Chania Avenue",
-    "Wood Avenue"
-  ],
-  "Kileleshwa": [
-    "Oloitoktok Road",
-    "Mandera Road",
-    "Tabere Crescent",
-    "Gichugu Road"
-  ],
-  "Lavington": [
-    "James Gichuru",
-    "Lavington Green",
-    "Chalbi Drive",
-    "Olenguruone Avenue"
-  ],
-  "Hurlingham": [
-    "Argwings Kodhek Road",
-    "Rose Avenue",
-    "Jabavu Road"
-  ],
-  "Milimani": [
-    "State House Road",
-    "Ralph Bunche Road",
-    "Valley Road Area"
-  ],
-  "Upper Hill": [
-    "Hospital Road",
-    "Elgon Road",
-    "Kilimanjaro Avenue",
-    "Mara Road"
-  ],
   "Westlands": [
-    "Sarit Centre Area",
-    "Rhapta Road",
-    "Brookside Drive",
-    "School Lane",
-    "Waiyaki Way Belt"
+    "Brookside",
+    "Muthangari",
+    "Kibagare",
+    "Deep Sea",
+    "Spring Valley",
   ],
   "Parklands": [
-    "First to Sixth Parklands Avenue",
-    "Avenue Hospital Area",
-    "Mpaka Road"
+    "1st Parklands",
+    "2nd Parklands",
+    "3rd Parklands",
+    "4th Parklands",
+    "5th Parklands",
+    "6th Parklands",
+    "Highridge",
+    "Museum Hill",
   ],
-  "Highridge": [
-    "Masari Road",
-    "Diamond Plaza Area",
-    "Limuru Road Border"
+  "Kangemi": [
+    "Sodom",
+  ],
+  "Mountain View": [
+    "Mountain View Estate",
+  ],
+  "Kitisuru": [
+    "New Kitisuru",
+    "Old Kitisuru",
+    "Mwimuto",
+    "Rosslyn",
+    "Lower Kabete",
+  ],
+  "Loresho": [
+    "Loresho Ridge",
+    "Loresho Estate",
+    "Kyuna",
   ],
   "Spring Valley": [
-    "Shanzu Road",
     "Spring Valley Crescent",
-    "Peponi Road Border"
+    "Spring Valley Extension",
   ],
   "Gigiri": [
-    "UN Avenue",
-    "Warwick Centre Area",
-    "Village Market Area"
+  ],
+  "Karura": [
+  ],
+  "Runda": [
+    "Old Runda",
+    "Runda Mimosa",
+    "Runda Meadows",
+    "Runda Evergreen",
+    "Runda Paradise",
+    "Runda Gate",
+  ],
+  "Nyari": [
+    "Nyari Estate",
+    "Nyari West",
   ],
   "Muthaiga": [
-    "Muthaiga Road",
     "Old Muthaiga",
-    "Muthaiga North"
+    "New Muthaiga",
+    "Muthaiga North",
+  ],
+  "Githogoro": [
+    "Githogoro Village",
+  ],
+  "Garden Estate": [
+    "Ridgeways",
+    "Marurui",
+  ],
+  "Kilimani": [
+    "Yaya",
+    "Dennis Pritt",
+    "Hurlingham",
+  ],
+  "Kileleshwa": [
+    "Kasuku",
+    "Githunguri",
+    "Oloitoktok",
+  ],
+  "Lavington": [
+    "Lavington Green",
+    "Valley Arcade",
+    "Maziwa",
+  ],
+  "Kawangware": [
+    "Congo",
+    "Coast",
+    "Gatina",
+    "Kawangware 46",
+  ],
+  "Kabiro": [
+  ],
+  "Dagoretti": [
+    "Dagoretti Corner",
+    "Satellite",
+    "Kabiria",
+    "Wanyee",
+  ],
+  "Mutuini": [
+  ],
+  "Ngando": [
+    "Ngando Estate",
+  ],
+  "Riruta": [
+    "Riruta Satellite",
+  ],
+  "Uthiru": [
+    "Gichagi",
+    "Uthiru Estate",
+  ],
+  "Ruthimitu": [
+  ],
+  "Waithaka": [
+    "Kwa Miti",
+    "Central Waithaka",
+    "Waithaka Estate",
+  ],
+  "Kinoo": [
+    "Muthiga",
+    "Regen",
   ],
   "Karen": [
     "Hardy",
     "Miotoni",
     "Bogani",
     "Kerarapon",
-    "Windy Ridge"
+    "Windy Ridge",
   ],
   "Langata": [
+    "NHC Houses",
     "Phenom",
-    "NHC houses",
-    "Onyonka",
     "Southlands",
-    "Kijiji"
+    "Onyonka",
+    "Ngei Phase 1",
+    "Ngei Phase 2",
+    "Maasai Estate",
+    "Uhuru Gardens",
+    "Langata Civil Servants",
   ],
-  "Ngong Road": [
-    "Adams Arcade",
-    "Junction Mall Area",
-    "Santack",
-    "Dagoretti Corner"
+  "Nairobi West": [
+    "Nairobi West Estate",
+    "Nairobi Dam Estate",
   ],
-  "Dagoretti": [
-    "Satellite",
-    "Corner",
-    "Kabiria",
-    "Wanyee"
-  ],
-  "Kawangware": [
-    "Coast",
-    "Congo",
-    "Stage 56",
-    "Gatina"
-  ],
-  "Riruta": [
-    "Satellite",
-    "Kabiria Road",
-    "PCEA Area"
-  ],
-  "Waithaka": [
-    "Kwa Miti",
-    "Central",
-    "Ndwaru Road"
-  ],
-  "Woodley": [
-    "Joseph Kang'ethe",
-    "Golf Course",
-    "Jamhuri Estate Border"
-  ],
-  "Kitisuru": [
-    "New Kitisuru",
-    "Mwimuto Border",
-    "Tate Close"
-  ],
-  "Runda": [
-    "Old Runda",
-    "Runda Mimosa",
-    "Runda Mae",
-    "Runda Evergreen"
-  ],
-  "Loresho": [
-    "Loresho Ridge",
-    "Kyuna Border",
-    "Kaptagat Road"
-  ],
-  "Kabete": [
-    "King'eero Border",
-    "Lower Kabete",
-    "University Campus Area"
-  ],
-  "Uthiru": [
-    "Junction",
-    "Cooperation",
-    "Gichagi"
-  ],
-  "Kinoo": [
-    "Stage 87",
-    "Muthiga",
-    "Regen"
-  ],
-  "Kikuyu": [
-    "Kidfarmaco",
-    "Gitaru",
-    "Zambezi",
-    "Sigona"
-  ],
-  "Wangige": [
-    "Market Area",
-    "Kanyariri",
-    "Ndambo"
-  ],
-  "Kingeero": [
-    "Vet",
-    "Njonjo Farm Area"
-  ],
-  "Ruaka": [
-    "Joyland",
-    "Slaughterhouse Area",
-    "Gacharage",
-    "Rosslyn Border"
-  ],
-  "Ndenderu": [
-    "Junction",
-    "Kwihota",
-    "Karuri Border"
-  ],
-  "Banana": [
-    "Raini",
-    "Thimbigua",
-    "Muchatha"
-  ],
-  "Ngara": [
-    "Kolobot Road",
-    "Kenya-Re",
-    "Fig Tree Area"
-  ],
-  "Pangani": [
-    "Northview",
-    "Agoi Road",
-    "Fairview Road"
-  ],
-  "Eastleigh": [
-    "Section I",
-    "Section II",
-    "Section III",
-    "BBS Mall Area",
-    "Garissa Lodge Area"
-  ],
-  "Muthurwa": [
-    "Market Area",
-    "Railway Quarters"
-  ],
-  "Jamhuri": [
-    "Jamhuri Phase I",
-    "Jamhuri Phase II",
-    "Askari Estate"
-  ],
-  "Buruburu": [
-    "Phase 1",
-    "Phase 2",
-    "Phase 3",
-    "Phase 4",
-    "Phase 5",
-    "The Point Area",
-    "Mesora"
-  ],
-  "Donholm": [
-    "Phase I to VIII",
-    "Greenfields",
-    "Old Donholm"
-  ],
-  "Umoja": [
-    "Umoja I",
-    "Umoja II",
-    "Innercore",
-    "Tena"
-  ],
-  "Komarock": [
-    "Sector 1 to 4",
-    "Komarock Heights"
-  ],
-  "Kayole": [
-    "Soweto",
-    "Matopeni",
-    "Jikaze",
-    "Masimba"
-  ],
-  "Dandora": [
-    "Phase 1 to 5",
-    "Dump Site Area"
-  ],
-  "Kariobangi": [
-    "Kariobangi North",
-    "Kariobangi South",
-    "Civil Servants"
-  ],
-  "Huruma": [
-    "Corner",
-    "Kiamaiko Border",
-    "Madoya"
-  ],
-  "Mathare": [
-    "Number 10",
-    "Area 4A",
-    "Bondeni"
-  ],
-  "Makadara": [
-    "Hamza",
-    "Maringo",
-    "Jericho"
-  ],
-  "South B": [
-    "Plainsview",
-    "Golden Gate",
-    "Mariakani",
-    "Shopping Centre Area"
+  "Mugumoini": [
   ],
   "South C": [
     "Bellevue",
     "Five Star",
     "Mugoya",
-    "Ole Sereni Area"
+    "Akila",
+    "Mugoya Estate",
+    "Mbagathi Estate",
+    "Memon Estate",
+    "Midland Court",
+    "Leach Estate",
+    "Ruby Estate",
+    "Monalista Estate",
+    "Sololo Springs",
+    "Bandari Villas",
+    "Highway Estate",
+    "Green Estate",
+    "Sifa Springs",
+    "Anna Estate",
+    "Parkview Estate",
   ],
-  "Nairobi West": [
-    "T-Mall Area",
-    "Gandhi Avenue",
-    "Kodi Road"
+  "Nyayo Highrise": [
+    "Otiende",
+    "Mugoya",
   ],
-  "Madaraka": [
-    "Strathmore Area",
-    "Estate Phases"
+  "Kibera": [
+    "Laini Saba",
+    "Lindi",
+    "Makina",
+    "Gatwekera",
+    "Kianda",
+    "Kisumu Ndogo",
+    "Siranga",
+    "Mashimoni",
+    "Soweto East",
+    "Soweto West",
   ],
-  "Embakasi": [
-    "Nyayo Estate",
-    "Tassia Border",
-    "Aviation"
+  "Woodley": [
+    "Joseph Kang'ethe",
+    "Woodley Estate",
+  ],
+  "Sarang'ombe": [
+    "Raila",
+    "Ayany",
+  ],
+  "Roysambu": [
+    "Lumumba",
+    "Roysambu Gardens",
+    "Thome",
+    "Mirema",
+  ],
+  "Githurai": [
+    "Githurai 44",
+    "Githurai 45",
+  ],
+  "Kahawa": [
+    "Kahawa Sukari",
+    "Kahawa Wendani",
+    "Kahawa West",
+  ],
+  "Zimmerman": [
+  ],
+  "Kasarani": [
+    "Clay City",
+    "Clayworks",
+    "Gitari Marigo",
+    "Hunters",
+    "Maji Mazuri",
+    "Muirigo",
+    "Mwiki",
+    "Santon",
+    "Seasons",
+    "Sportsview",
+    "Stima",
+    "Sunton",
+  ],
+  "Njiru": [
+    "St. Monica",
+    "Kwa Chief",
+    "Njiru Estate",
+    "St Monica",
+  ],
+  "Ruai": [
+  ],
+  "Chokaa": [
+    "Stage 1",
+    "Stage 2",
+    "Stage 3",
+  ],
+  "Kamulu": [
+    "Kingoris",
+  ],
+  "Joska": [
+    "Kantafu",
+  ],
+  "Malaa": [
+    "Gated Courts",
+  ],
+  "Ruaraka": [
+    "Baba Dogo",
+    "Utalii",
+    "Mathare North",
+    "Lucky Summer",
+  ],
+  "Korogocho": [
+    "Korogocho A",
+    "Korogocho B",
+    "Korogocho Central",
+    "Nyayo Village",
   ],
   "Imara Daima": [
     "Villa Franca",
     "Sunrise Estate",
-    "AA Area"
   ],
-  "Fedha": [
-    "Fedha I",
-    "Fedha II",
-    "Avenue Park"
+  "Kwa Njenga": [
+    "Jairos",
   ],
-  "Pipeline": [
-    "Plot 10",
-    "Stage MP",
-    "Avenue Area"
+  "Kwa Reuben": [
+    "Mukuru",
   ],
-  "Tassia": [
-    "Tassia I",
-    "Tassia II",
-    "Hilltop"
+  "Dandora": [
+    "Dandora Phase I",
+    "Dandora Phase II",
+    "Dandora Phase III",
+    "Dandora Phase IV",
+    "Dandora Phase V",
+  ],
+  "Kariobangi": [
+    "Kariobangi North",
+    "Kariobangi South",
+    "Civil Servants",
+  ],
+  "Kayole": [
+    "Kayole North",
+    "Kayole Central",
+    "Kayole South",
+    "Soweto",
+    "Jikaze",
+    "Masimba",
+  ],
+  "Komarock": [
+    "Sector 1",
+    "Sector 2",
+    "Sector 3",
+    "Sector 4",
+    "Komarock Heights",
+  ],
+  "Saika Estate": [
+    "Saika",
+    "Mwengenye",
+  ],
+  "Embakasi": [
+    "Embakasi Village",
+    "Embakasi Highrise",
+    "Embakasi Sokoni",
   ],
   "Utawala": [
-    "GSU Stage",
     "Benedicta",
     "Shooters",
-    "Mihango Border"
+    "Mihango",
   ],
-  "Ruai": [
-    "Shopping Centre Area",
-    "Sewage Area",
-    "Quickmart Area"
+  "Upper Savanna": [
   ],
-  "Njiru": [
-    "Chokaa Border",
-    "St. Monica"
+  "Lower Savanna": [
   ],
-  "Chokaa": [
-    "Stage 1 to 3",
-    "Mwiki Road link"
+  "Donholm": [
+    "Phase 1",
+    "Phase 2",
+    "Phase 3",
+    "Phase 4",
+    "Phase 5",
+    "Phase 6",
+    "Phase 7",
+    "Phase 8",
+    "Greenfields",
+    "Old Donholm",
+    "Tassia",
+    "Nyayo Estate",
   ],
-  "Joska": [
-    "Kantafu Border",
-    "Market Area"
+  "Greenspan": [
   ],
-  "Malaa": [
-    "KBC Area",
-    "Gated Courts"
+  "Tena": [
+    "Tena Estate",
   ],
-  "Kamulu": [
-    "Kingoris",
-    "Stage 26"
+  "Mowlem": [
+    "KCC Mowlem",
   ],
-  "Saika": [
-    "Stage 29",
-    "Mwengenye"
+  "Umoja": [
+    "Umoja I",
+    "Umoja II",
+    "Innercore",
   ],
-  "Syokimau": [],
-  "Mlolongo": [],
+  "Makadara": [
+    "Hamza",
+    "Maringo",
+    "Jericho",
+    "Mbotela",
+  ],
+  "Harambee": [
+    "Harambee Estate",
+  ],
+  "Makongeni": [
+    "Makongeni Estate",
+  ],
+  "Bahati": [
+    "Bahati Estate",
+  ],
+  "Kaloleni": [
+    "Kaloleni Estate",
+  ],
+  "Viwandani": [
+  ],
+  "South B": [
+    "Plainsview",
+    "Golden Gate",
+    "Mariakani",
+  ],
+  "Eastleigh": [
+    "Section I",
+    "Section II",
+    "Section III",
+    "Eastleigh North",
+    "Eastleigh South",
+  ],
+  "Pumwani": [
+    "Majengo",
+    "Pumwani Estate",
+    "New Pumwani",
+  ],
+  "California": [
+    "California Estate",
+  ],
+  "Shauri Moyo": [
+  ],
+  "Gikomba": [
+  ],
+  "Airbase": [
+  ],
+  "Biafra": [
+    "Biafra Estate",
+  ],
+  "Mlango Kubwa": [
+  ],
+  "Nairobi Central": [
+  ],
+  "Landimawe": [
+    "Landimawe Estate",
+  ],
+  "Ngara": [
+    "Kenya-Re",
+    "Fig Tree",
+  ],
+  "Pangani": [
+    "Pangani Estate",
+  ],
+  "Ziwani": [
+    "Ziwani Estate",
+  ],
+  "Kariokor": [
+    "Kariokor Estate",
+  ],
+  "Race Course": [
+  ],
+  "Hospital Hill": [
+  ],
+  "Muthurwa": [
+    "Railway Quarters",
+  ],
+  "Jamhuri": [
+    "Jamhuri Phase I",
+    "Jamhuri Phase II",
+    "Askari Estate",
+  ],
+  "Upper Hill": [
+    "Britam",
+    "Community",
+  ],
+  "Mathare": [
+    "Mathare Area 1",
+    "Mathare Area 2",
+    "Mathare Area 3",
+    "Mathare Area 4A",
+    "Mathare Valley",
+    "Number 10",
+    "Bondeni",
+  ],
+  "Huruma": [
+    "Corner",
+    "Kiamaiko",
+    "Madoya",
+    "Gitathuru",
+  ],
+  "Mabatini": [
+  ],
+  "Ngei": [
+    "Ngei Phase 1",
+    "Ngei Phase 2",
+  ],
+  "Hospital": [
+    "Mathare Valley",
+  ],
+  "Madaraka": [
+    "Madaraka Estate",
+    "Siwaka",
+  ],
+  "Riverside": [
+  ],
+  "Syokimau": [
+  ],
+  "Mlolongo": [
+  ],
   "Athi River": [
-    "EPZ area"
+    "Greatwall",
+    "Mavoko",
   ],
   "Ongata Rongai": [
-    "Maasai Mall area",
     "Rimpa",
     "Kware",
-    "Nkoroi"
+    "Nkoroi",
   ],
-  "Kiserian": [],
+  "Kiserian": [
+    "Pipeline",
+  ],
   "Ngong": [
     "Kibiko",
-    "Matasia"
+    "Matasia",
+    "Bulbul",
+    "Vetland",
   ],
-  "Kitengela": [],
+  "Kitengela": [
+    "Milimani",
+    "Acacia",
+    "Chuna",
+    "New Valley",
+    "Greatwall",
+  ],
   "Ruiru": [
     "Membley",
-    "Kimbo"
+    "Kimbo",
   ],
   "Juja": [
     "Juja Farm",
-    "Witeithie"
+    "Witeithie",
+    "Kalimoni",
   ],
   "Thika": [
     "Section 9",
-    "Landless"
-  ]
+    "Landless",
+    "Makongeni Thika",
+    "Ngoigwa",
+  ],
+  "Gatina": [
+    "Gatina Estate",
+  ],
+  "Kware": [
+    "Kware Estate",
+  ],
+  "Airport North": [
+    "Airport North Road area",
+  ],
+  "Clay City": [
+    "Clay City Estate",
+  ],
+  "Mwiki": [
+    "Mwiki Estate",
+    "Maji Mazuri",
+  ],
+  "Kariobangi North": [
+    "Kariobangi North Estate",
+  ],
+  "Kariobangi South": [
+    "Kariobangi South Estate",
+  ],
+  "Dandora Area I": [
+    "Dandora Phase I",
+  ],
+  "Dandora Area II": [
+    "Dandora Phase II",
+  ],
+  "Dandora Area III": [
+    "Dandora Phase III",
+  ],
+  "Dandora Area IV": [
+    "Dandora Phase IV",
+  ],
+  "Matopeni": [
+    "Matopeni Estate",
+  ],
+  "Upper Savannah": [
+    "Savannah Estate",
+  ],
+  "Lower Savannah": [
+    "Lower Savannah Estate",
+  ],
+  "Maringo": [
+    "Maringo Estate",
+  ],
+  "Hamza": [
+    "Hamza Estate",
+  ],
+  "Nairobi South": [
+    "Nairobi South Estate",
+  ],
+  "Eastleigh North": [
+    "Eastleigh North Estate",
+  ],
+  "Eastleigh South": [
+    "Eastleigh South Estate",
+  ],
+  "Laini Saba": [
+    "Laini Saba Estate",
+  ],
+  "Kianda": [
+    "Kianda Village",
+  ],
+  "Gatwekera": [
+    "Gatwekera Village",
+  ],
+  "Mutu-ini": [
+    "Mutu-ini Estate",
+  ],
+  "Buruburu": [
+    "Buruburu Phase 1",
+    "Buruburu Phase 2",
+    "Buruburu Phase 3",
+    "Buruburu Phase 4",
+    "Buruburu Phase 5",
+  ],
 } as const;
+
+/** Match a listing against either its main area or its specific neighbourhood. */
+export function locationMatches(
+  listing: { hood: string; area: string },
+  location: string
+): boolean {
+  const normalize = (value: string) => value.trim().toLocaleLowerCase();
+  const selected = normalize(location);
+  if (!selected) return true;
+
+  return normalize(listing.hood) === selected ||
+         normalize(listing.area) === selected;
+}

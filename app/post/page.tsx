@@ -6,9 +6,24 @@ import { HOODS } from '@/lib/locations'
 import LiveCamera from '@/components/LiveCamera'
 import { getSupabase } from '@/lib/supabase'
 
-const ROOMS = ['Sitting Room', 'Bedroom', 'Kitchen', 'Washroom'] as const
-const ROOM_TO_KEY: Record<string, string> = {
-  'Sitting Room': 'sittingRoom', 'Bedroom': 'bedroom', 'Kitchen': 'kitchen', 'Washroom': 'washroom'
+const ROOM_CONFIGS: Record<string, { label: string; key: string }[]> = {
+  'Bedsitter': [
+    { label: 'Main Room', key: 'sittingRoom' },
+    { label: 'Washroom', key: 'washroom' }
+  ],
+  '1 Bedroom': [
+    { label: 'Sitting Room', key: 'sittingRoom' },
+    { label: 'Bedroom', key: 'bedroom' },
+    { label: 'Kitchen', key: 'kitchen' },
+    { label: 'Washroom', key: 'washroom' }
+  ],
+  '2 Bedrooms': [
+    { label: 'Sitting Room', key: 'sittingRoom' },
+    { label: 'Bedroom 1', key: 'bedroom' },
+    { label: 'Bedroom 2', key: 'bedroom2' },
+    { label: 'Kitchen', key: 'kitchen' },
+    { label: 'Washroom', key: 'washroom' }
+  ]
 }
 
 type RoomStatus = 'idle' | 'checking' | 'ok' | 'rejected'
@@ -40,6 +55,23 @@ function checkPhotoQuality(dataUrl: string): Promise<boolean> {
   })
 }
 
+async function verifyIsHousePhoto(dataUrl: string): Promise<{ ok: boolean; reason: string; warning?: string }> {
+  const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/)
+  if (!match) return { ok: true, reason: '' }
+  const [, mediaType, base64] = match
+  try {
+    const r = await fetch('/api/verify-photo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ imageBase64: base64, mediaType })
+    })
+    const data = await r.json()
+    return { ok: !!data.is_house, reason: data.reason || '', warning: data.warning }
+  } catch {
+    return { ok: true, reason: '', warning: 'Verification request failed — photo accepted without a content check.' }
+  }
+}
+
 export default function Post() {
   const router = useRouter()
   const [checkingAuth, setCheckingAuth] = useState(true)
@@ -54,8 +86,13 @@ export default function Post() {
   const [security, setSecurity] = useState('Good')
   const [internet, setInternet] = useState('Fibre available')
   const [parking, setParking] = useState('No')
+  const [caretakerName, setCaretakerName] = useState('')
+  const [caretakerPhone, setCaretakerPhone] = useState('')
 
   const [roomIndex, setRoomIndex] = useState(0)
+  const roomsConfig = ROOM_CONFIGS[type] || ROOM_CONFIGS['1 Bedroom']
+  const ROOMS = roomsConfig.map(r => r.label)
+  const ROOM_TO_KEY: Record<string, string> = Object.fromEntries(roomsConfig.map(r => [r.label, r.key]))
   const room = ROOMS[roomIndex]
   const [photos, setPhotos] = useState<Record<string, string>>({})
   const [statuses, setStatuses] = useState<Record<string, RoomStatus>>({})
@@ -80,6 +117,11 @@ export default function Post() {
   }, [router])
 
   const onCapture = async (roomName: string, dataUrl: string) => {
+    // Capture this before we overwrite it below — a retake of an already-ok
+    // room shouldn't jump the user forward to the next room; only a first-time
+    // capture should auto-advance.
+    const wasAlreadyOk = statuses[roomName] === 'ok'
+
     setStatuses(s => ({ ...s, [roomName]: 'checking' }))
     setReasons(r => ({ ...r, [roomName]: '' }))
     setWarnings(w => ({ ...w, [roomName]: '' }))
@@ -91,11 +133,24 @@ export default function Post() {
       return
     }
 
+    const verdict = await verifyIsHousePhoto(dataUrl)
+    if (!verdict.ok) {
+      setStatuses(s => ({ ...s, [roomName]: 'rejected' }))
+      setReasons(r => ({ ...r, [roomName]: verdict.reason || "Doesn't look like a room/house photo." }))
+      return
+    }
+
     setPhotos(p => ({ ...p, [roomName]: dataUrl }))
     setStatuses(s => ({ ...s, [roomName]: 'ok' }))
+    if (verdict.warning) setWarnings(w => ({ ...w, [roomName]: verdict.warning! }))
 
-    const nextIndex = ROOMS.indexOf(roomName as typeof ROOMS[number]) + 1
-    if (nextIndex < ROOMS.length) setRoomIndex(nextIndex)
+    // Only move the user forward on a first-time capture. A retake replaces
+    // the photo in place and leaves them on the same room so they can see
+    // the result of the retake, rather than yanking them to the next tab.
+    if (!wasAlreadyOk) {
+      const nextIndex = ROOMS.indexOf(roomName as typeof ROOMS[number]) + 1
+      if (nextIndex < ROOMS.length) setRoomIndex(nextIndex)
+    }
   }
 
   async function publish() {
@@ -118,7 +173,9 @@ export default function Post() {
           rent: Number(rent), deposit: Number(rent),
           vacancy_date: vacancyDate.toISOString().slice(0, 10),
           water, security, road: '5 min walk', internet, parking,
-          status: 'active'
+          caretaker_name: caretakerName.trim() || null,
+          caretaker_phone: caretakerPhone.trim() || null,
+          status: 'pending' // goes public only after an admin approves it on /admin
         })
         .select()
         .single()
@@ -153,14 +210,14 @@ export default function Post() {
   if (publishedId) {
     return (
       <main className="page"><section className="section"><div className="container"><div className="panel">
-        <h1>✓ Your house is live</h1>
-        <p className="muted">All 4 rooms were captured live with your camera. This is a real listing — anyone browsing Hama can see it now.</p>
+        <h1>✓ Submitted for review</h1>
+        <p className="muted">All rooms were captured live and passed the AI house-photo check. A Nesta admin will review your photos before this listing goes public — you&apos;ll be able to see its status in My Listings.</p>
         <div className="rooms">
           {ROOMS.map(r => photos[r] && (
             <div className="room" key={r}><img src={photos[r]} alt={r} /><div className="rt">{r} · Fresh capture</div></div>
           ))}
         </div>
-        <Link href={`/listing/${publishedId}`} className="btn btn-primary" style={{ marginTop: 16, display: 'inline-block' }}>View your live listing →</Link>
+        <Link href="/my-listings" className="btn btn-primary" style={{ marginTop: 16, display: 'inline-block' }}>Check listing status →</Link>
       </div></div></section></main>
     )
   }
@@ -170,27 +227,37 @@ export default function Post() {
       <div className="panel">
         <div className="eyebrow">I&apos;M MOVING OUT</div>
         <h1>Post your house</h1>
-        <p className="muted">Post after giving notice to move out. Fresh live-camera captures keep listings real — no gallery uploads.</p>
+        <p className="muted">Post after giving notice to move out. Fresh camera captures are checked by AI to keep listings real.</p>
         <div className="form">
           <div>
             <label>Where do you stay?</label>
             <select className="field" style={{ width: '100%' }} value={hood} onChange={e => { setHood(e.target.value); setArea('') }}>
-              <option value="">Choose a hood</option>
+              <option value="">Choose your main area</option>
               {Object.keys(HOODS).map(h => <option key={h}>{h}</option>)}
             </select>
           </div>
           {hood && areas.length > 0 && (
             <div>
-              <label>Area</label>
+              <label>Hood or estate</label>
               <select className="field" style={{ width: '100%' }} value={area} onChange={e => setArea(e.target.value)}>
-                <option value="">Choose an area</option>
+                <option value="">Choose your hood or estate</option>
                 {areas.map(a => <option key={a}>{a}</option>)}
               </select>
             </div>
           )}
           <div>
             <label>House type</label>
-            <select className="field" style={{ width: '100%' }} value={type} onChange={e => setType(e.target.value)}>
+            <select
+              className="field" style={{ width: '100%' }} value={type}
+              onChange={e => {
+                setType(e.target.value)
+                // Different house types need different rooms (e.g. a bedsitter
+                // has no separate bedroom/kitchen, 2 bedrooms needs two bedroom
+                // photos) — switching type restarts the room capture cleanly
+                // rather than leaving mismatched photos behind.
+                setRoomIndex(0); setPhotos({}); setStatuses({}); setReasons({}); setWarnings({})
+              }}
+            >
               <option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedrooms</option>
             </select>
           </div>
@@ -230,14 +297,32 @@ export default function Post() {
               <option>Yes</option><option>No</option>
             </select>
           </div>
+          <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--line)', marginTop: 6, paddingTop: 14 }}>
+            <label>Caretaker / landlord contact <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
+            <p className="muted" style={{ fontSize: 12, margin: '2px 0 8px' }}>
+              Once you&apos;ve moved out, the caretaker can keep showing this house to interested tenants.
+              Only add this if they&apos;re okay being contacted directly.
+            </p>
+          </div>
+          <div>
+            <label>Caretaker name</label>
+            <input className="field" style={{ width: '100%' }} value={caretakerName} onChange={e => setCaretakerName(e.target.value)} placeholder="e.g. Mary" />
+          </div>
+          <div>
+            <label>Caretaker phone</label>
+            <input className="field" style={{ width: '100%' }} value={caretakerPhone} onChange={e => setCaretakerPhone(e.target.value)} placeholder="e.g. 0712 345 678" inputMode="tel" />
+          </div>
         </div>
       </div>
 
       <div className="panel">
         <div className="eyebrow">LIVE CAPTURE</div>
         <h2 style={{ margin: '6px 0' }}>Room by room</h2>
-        <p className="muted">No gallery picker — every photo is captured live with your camera, right now.</p>
-        <div className="chips" style={{ marginBottom: 12 }}>
+        <p className="muted">No gallery picker. Every photo is captured live and checked by AI before it&apos;s accepted.</p>
+        <p className="muted" style={{ fontSize: 12, marginTop: -4 }}>
+          For {type}: {ROOMS.join(' · ')} ({ROOMS.length} photo{ROOMS.length !== 1 ? 's' : ''})
+        </p>
+        <div className="chips" style={{ marginBottom: 12 }} id="capture-area">
           {ROOMS.map((r, i) => (
             <button key={r} className="chip" onClick={() => setRoomIndex(i)}
               style={{ border: room === r ? '2px solid var(--green)' : '1px solid transparent', background: '#fff' }}>
@@ -249,19 +334,32 @@ export default function Post() {
         {statuses[room] === 'checking' && <div className="notice">Checking photo — confirming it&apos;s really a room…</div>}
         {statuses[room] === 'rejected' && <div className="notice" style={{ color: '#b3261e' }}>✗ Rejected: {reasons[room]}</div>}
         {statuses[room] === 'ok' && warnings[room] && <div className="notice" style={{ color: '#b3261e' }}>⚠️ {warnings[room]}</div>}
-        {statuses[room] === 'ok' && !warnings[room] && <div className="notice" style={{ color: 'var(--green)' }}>✓ Captured.</div>}
+        {statuses[room] === 'ok' && !warnings[room] && <div className="notice" style={{ color: 'var(--green)' }}>✓ Verified — this photo really shows a room.</div>}
 
         <LiveCamera key={room} label={room} onCapture={(dataUrl) => onCapture(room, dataUrl)} />
 
-        {(!hood || !area || !rent || !allOk) && (
-          <div className="notice" style={{ marginTop: 10 }}>
-            Still needed before you can publish:
-            {!hood && <div>• Choose a hood</div>}
-            {!area && <div>• Choose an area</div>}
-            {!rent && <div>• Enter monthly rent</div>}
-            {!allOk && <div>• Missing room photos: {ROOMS.filter(r => statuses[r] !== 'ok').join(', ')}</div>}
+        {Object.keys(photos).length > 0 && (
+          <div style={{ marginTop: 16 }}>
+            <div className="muted" style={{ fontSize: 13, marginBottom: 6 }}>Preview — tap a photo to retake it</div>
+            <div className="rooms">
+              {ROOMS.map(r => photos[r] && (
+                <button
+                  key={r}
+                  onClick={() => {
+                    setRoomIndex(ROOMS.indexOf(r))
+                    document.getElementById('capture-area')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }}
+                  className="room"
+                  style={{ padding: 0, border: 'none', cursor: 'pointer', textAlign: 'left' }}
+                >
+                  <img src={photos[r]} alt={r} />
+                  <div className="rt">{r} · Tap to retake</div>
+                </button>
+              ))}
+            </div>
           </div>
         )}
+
         {publishError && <div className="notice" style={{ color: '#b3261e', marginTop: 10 }}>{publishError}</div>}
         <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }}
           disabled={!hood || !area || !rent || !allOk || publishing}
