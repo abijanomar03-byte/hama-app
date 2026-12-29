@@ -81,6 +81,7 @@ export default function Post() {
   const [area, setArea] = useState('')
   const [type, setType] = useState('Bedsitter')
   const [rent, setRent] = useState('')
+  const [deposit, setDeposit] = useState('')
   const [vacancy, setVacancy] = useState('30')
   const [water, setWater] = useState('Daily')
   const [security, setSecurity] = useState('Good')
@@ -159,6 +160,8 @@ export default function Post() {
     if (!supabase) { setPublishError('Supabase is not configured on this deployment yet.'); return }
     if (!userId) { router.push('/auth?next=/post'); return }
     if (!hood || !area || !rent || !allOk) return
+    if (!/^\d+(\.\d+)?$/.test(rent) || Number(rent) <= 0) return
+    if (deposit.trim() && (!/^\d+(\.\d+)?$/.test(deposit) || Number(deposit) < 0)) return
 
     setPublishing(true)
     try {
@@ -170,7 +173,7 @@ export default function Post() {
         .from('properties')
         .insert({
           owner_id: userId, hood, area, house_type: type,
-          rent: Number(rent), deposit: Number(rent),
+          rent: Number(rent), deposit: deposit.trim() ? Number(deposit) : null,
           vacancy_date: vacancyDate.toISOString().slice(0, 10),
           water, security, road: '5 min walk', internet, parking,
           caretaker_name: caretakerName.trim() || null,
@@ -264,6 +267,10 @@ export default function Post() {
           <div>
             <label>Monthly rent</label>
             <input className="field" style={{ width: '100%' }} value={rent} onChange={e => setRent(e.target.value)} placeholder="e.g. 16000" inputMode="numeric" />
+          </div>
+          <div>
+            <label>Security deposit (optional)</label>
+            <input className="field" style={{ width: '100%' }} value={deposit} onChange={e => setDeposit(e.target.value)} placeholder="e.g. 16000 or leave blank" inputMode="numeric" />
           </div>
           <div>
             <label>Vacancy</label>
@@ -362,7 +369,7 @@ export default function Post() {
 
         {publishError && <div className="notice" style={{ color: '#b3261e', marginTop: 10 }}>{publishError}</div>}
         <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }}
-          disabled={!hood || !area || !rent || !allOk || publishing}
+          disabled={!hood || !area || !rent || !allOk || publishing || !/^\\d+(\\.\\d+)?$/.test(rent) || (deposit.trim() !== '' && (!/^\\d+(\\.\\d+)?$/.test(deposit) || Number(deposit) < 0))}
           onClick={publish}>
           {publishing ? 'Publishing…' : 'Publish house'}
         </button>
