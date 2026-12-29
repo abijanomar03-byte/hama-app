@@ -488,7 +488,7 @@ export const HOODS = {
     "Stima",
     "Sunton",
     "TRM Drive"
-  ]
+  ],
   "Kawangware": [
     "Coast",
     "Congo",
