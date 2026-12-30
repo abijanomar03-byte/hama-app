@@ -37,22 +37,18 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
         <div className="container">
           <div className="section-head">
             <div>
-              <div className="eyebrow">KENYAN HOMES</div>
               <h2>Get a feel for the homes around you.</h2>
               <p className="muted">Real photographs of Kenyan residential buildings. These are illustrative photos, not available listings.</p>
             </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
             <div>
-              <img src="/images/kenya-homes/nairobi-home.jpg" alt="Residential home in Nairobi, Kenya" style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }} />
               <p className="muted" style={{ fontSize: 12 }}>Photo: Nina R · <a href="https://commons.wikimedia.org/wiki/File:Nairobi,_Kenya_(49906660812).jpg" target="_blank" rel="noreferrer">CC BY 2.0</a></p>
             </div>
             <div>
-              <img src="/images/kenya-homes/kenyan-apartments.jpg" alt="Apartment building in Kenya" style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }} />
               <p className="muted" style={{ fontSize: 12 }}>Photo: Lijova1 · <a href="https://commons.wikimedia.org/wiki/File:Building_apartments.jpg" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
             </div>
             <div>
-              <img src="/images/kenya-homes/kenyan-homes.jpg" alt="Kenyan residential apartments" style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }} />
               <p className="muted" style={{ fontSize: 12 }}>Photo: Mwe17 · <a href="https://commons.wikimedia.org/wiki/File:Artistic_Photo_of_Kenyan_Apartments.jpg" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></p>
             </div>
           </div>
