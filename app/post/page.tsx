@@ -23,6 +23,23 @@ const ROOM_CONFIGS: Record<string, { label: string; key: string }[]> = {
     { label: 'Bedroom 2', key: 'bedroom2' },
     { label: 'Kitchen', key: 'kitchen' },
     { label: 'Washroom', key: 'washroom' }
+  ],
+  '3 Bedrooms': [
+    { label: 'Sitting Room', key: 'sittingRoom' },
+    { label: 'Bedroom 1', key: 'bedroom' },
+    { label: 'Bedroom 2', key: 'bedroom2' },
+    { label: 'Bedroom 3', key: 'bedroom3' },
+    { label: 'Kitchen', key: 'kitchen' },
+    { label: 'Washroom', key: 'washroom' }
+  ],
+  '4 Bedrooms': [
+    { label: 'Sitting Room', key: 'sittingRoom' },
+    { label: 'Bedroom 1', key: 'bedroom' },
+    { label: 'Bedroom 2', key: 'bedroom2' },
+    { label: 'Bedroom 3', key: 'bedroom3' },
+    { label: 'Bedroom 4', key: 'bedroom4' },
+    { label: 'Kitchen', key: 'kitchen' },
+    { label: 'Washroom', key: 'washroom' }
   ]
 }
 
@@ -261,7 +278,7 @@ export default function Post() {
                 setRoomIndex(0); setPhotos({}); setStatuses({}); setReasons({}); setWarnings({})
               }}
             >
-              <option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedrooms</option>
+              <option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option><option>4 Bedrooms</option>
             </select>
           </div>
           <div>

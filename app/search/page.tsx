@@ -25,7 +25,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
           </select>
           <select name="type" className="field" defaultValue={type}>
             <option value="">All types</option>
-            <option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedrooms</option>
+            <option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option><option>4 Bedrooms</option>
           </select>
           <input name="budget" className="field" defaultValue={budget || ''} placeholder="Max rent" />
           <button className="btn btn-primary">Filter</button>

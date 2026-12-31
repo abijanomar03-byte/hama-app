@@ -51,12 +51,16 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
   // bedroom/kitchen, 2 bedrooms gets a second bedroom slot) — but a slot is
   // also shown if it actually has a photo, so older listings captured before
   // this change never lose a photo just because the rules changed later.
-  const wantsBedroomKitchen = l.houseType !== 'Bedsitter'
-  const wantsBedroom2 = l.houseType === '2 Bedrooms'
+  const bedroomCount = l.houseType === 'Bedsitter' ? 0
+    : l.houseType === '1 Bedroom' ? 1
+    : l.houseType === '2 Bedrooms' ? 2
+    : l.houseType === '3 Bedrooms' ? 3 : 4
   const rooms: (readonly [string, string])[] = [['Sitting Room', l.sittingRoom]]
-  if (wantsBedroomKitchen || l.bedroom) rooms.push([wantsBedroom2 ? 'Bedroom 1' : 'Bedroom', l.bedroom])
-  if (wantsBedroom2 || l.bedroom2) rooms.push(['Bedroom 2', l.bedroom2 || ''])
-  if (wantsBedroomKitchen || l.kitchen) rooms.push(['Kitchen', l.kitchen])
+  const bedroomPhotos = [l.bedroom, l.bedroom2 || '', l.bedroom3 || '', l.bedroom4 || '']
+  for (let i = 0; i < bedroomCount; i++) {
+    if (i < 2 || bedroomPhotos[i]) rooms.push([`Bedroom ${i + 1}`, bedroomPhotos[i]])
+  }
+  if (bedroomCount > 0 || l.kitchen) rooms.push(['Kitchen', l.kitchen])
   rooms.push(['Washroom', l.washroom])
 
   return (

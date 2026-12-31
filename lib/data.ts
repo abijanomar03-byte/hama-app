@@ -2,13 +2,13 @@ import { getSupabase } from './supabase'
 import { locationMatches } from './locations'
 import { Listing, PropertyRow, PropertyMediaRow, ProfileRow, VacancyStatus } from './types'
 
-const ROOM_KEYS = ['sittingRoom', 'bedroom', 'bedroom2', 'kitchen', 'washroom'] as const
+const ROOM_KEYS = ['sittingRoom', 'bedroom', 'bedroom2', 'bedroom4', 'bedroom3', 'kitchen', 'washroom'] as const
 // Multiple labels can map to the same stored field — old listings used plain
 // 'Bedroom'/'Kitchen' even for bedsitters; new ones use type-aware labels.
 // Keeping both mapped means older listings' photos never disappear.
 const ROOM_TYPE_MAP: Record<string, typeof ROOM_KEYS[number]> = {
   'Sitting Room': 'sittingRoom', 'Main Room': 'sittingRoom',
-  'Bedroom': 'bedroom', 'Bedroom 1': 'bedroom', 'Bedroom 2': 'bedroom2',
+  'Bedroom': 'bedroom', 'Bedroom 1': 'bedroom', 'Bedroom 2': 'bedroom2', 'Bedroom 3': 'bedroom3', 'Bedroom 4': 'bedroom4',
   'Kitchen': 'kitchen', 'Washroom': 'washroom'
 }
 
@@ -54,6 +54,8 @@ export function mapPropertyToListing(
     sittingRoom: photos.sittingRoom || '',
     bedroom: photos.bedroom || '',
     bedroom2: photos.bedroom2 || undefined,
+    bedroom3: photos.bedroom3 || undefined,
+    bedroom4: photos.bedroom4 || undefined,
     kitchen: photos.kitchen || '',
     washroom: photos.washroom || '',
     contactName: owner?.full_name || 'Outgoing tenant',
