@@ -1,4 +1,5 @@
 'use client'
+
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { getSupabase } from '@/lib/supabase'
@@ -12,48 +13,99 @@ export default function Auth() {
 }
 
 function AuthForm() {
-  const [mode, setMode] = useState<'login' | 'signup'>('login')
+  const [mode, setMode] = useState<'login' | 'signup' | 'forgot' | 'reset'>('login')
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const [notConfigured, setNotConfigured] = useState(false)
+
   const router = useRouter()
   const params = useSearchParams()
   const next = params.get('next') || '/post'
 
   useEffect(() => {
     const supabase = getSupabase()
-    if (!supabase) { setNotConfigured(true); return }
-    supabase.auth.getUser().then(({ data }) => { if (data.user) router.replace(next) })
-  }, [router, next])
+    if (!supabase) {
+      setNotConfigured(true)
+      return
+    }
+
+    if (params.get('mode') === 'reset') setMode('reset')
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setMode('reset')
+        setError('')
+        setSuccess('Choose a new password for your account.')
+      }
+    })
+
+    return () => subscription.subscription.unsubscribe()
+  }, [params])
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    setSuccess('')
+
     const supabase = getSupabase()
-    if (!supabase) { setNotConfigured(true); return }
+    if (!supabase) {
+      setNotConfigured(true)
+      return
+    }
+
     setBusy(true)
+
     try {
-      if (mode === 'signup') {
-        const { data, error: signUpError } = await supabase.auth.signUp({ email, password })
-        if (signUpError) throw signUpError
+      if (mode === 'forgot') {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/auth?mode=reset`
+        })
+        if (error) throw error
+
+        setSuccess('If an account exists for that email, a password reset link has been requested. Check your inbox and spam folder.')
+      } else if (mode === 'reset') {
+        if (password.length < 6) throw new Error('Your password must have at least 6 characters.')
+        if (password !== confirmPassword) throw new Error('The passwords do not match.')
+
+        const { error } = await supabase.auth.updateUser({ password })
+        if (error) throw error
+
+        setPassword('')
+        setConfirmPassword('')
+        setSuccess('Your password has been changed. You can now log in.')
+        setMode('login')
+        await supabase.auth.signOut()
+      } else if (mode === 'signup') {
+        const { data, error } = await supabase.auth.signUp({ email, password })
+        if (error) throw error
+
         if (data.user) {
-          await supabase.from('profiles').upsert({ id: data.user.id, full_name: fullName, phone })
+          const { error: profileError } = await supabase.from('profiles').upsert({
+            id: data.user.id,
+            full_name: fullName,
+            phone
+          })
+          if (profileError) throw profileError
         }
+
         if (!data.session) {
-          setError('Account created. Check your email to confirm, then log in.')
+          setSuccess('Account created. Check your email to confirm your account, then log in.')
           setMode('login')
-          setBusy(false)
           return
         }
+
+        router.push(next)
       } else {
-        const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
-        if (signInError) throw signInError
+        const { error } = await supabase.auth.signInWithPassword({ email, password })
+        if (error) throw error
+        router.push(next)
       }
-      router.push(next)
     } catch (err: any) {
       setError(err?.message || 'Something went wrong. Please try again.')
     } finally {
@@ -61,20 +113,30 @@ function AuthForm() {
     }
   }
 
+  const heading =
+    mode === 'login' ? 'Welcome back' :
+    mode === 'signup' ? 'Create your Nesta account' :
+    mode === 'forgot' ? 'Reset your password' :
+    'Choose a new password'
+
   return (
     <main className="page">
       <section className="section">
         <div className="container" style={{ maxWidth: 520 }}>
           <div className="panel">
-            <div className="eyebrow">HAMA ACCOUNT</div>
-            <h1 style={{ margin: '6px 0 8px' }}>{mode === 'login' ? 'Welcome back' : 'Create your Hama account'}</h1>
+            <div className="eyebrow">NESTA ACCOUNT</div>
+            <h1 style={{ margin: '6px 0 8px' }}>{heading}</h1>
+
             <p className="muted">
-              {mode === 'login' ? 'Log in to post a house or manage your listings.' : 'You need an account to post a house — this is who tenants will contact.'}
+              {mode === 'login' ? 'Log in to post a house or manage your listings.' :
+               mode === 'signup' ? 'Create an account to post your house.' :
+               mode === 'forgot' ? 'Enter the email address linked to your account.' :
+               'Enter and confirm your new password.'}
             </p>
 
             {notConfigured && (
               <div className="notice" style={{ marginTop: 12 }}>
-                ⚠️ Supabase isn&apos;t configured on this deployment yet (missing env vars). Auth won&apos;t work until that&apos;s set up — see SETUP.md.
+                Supabase is not configured on this deployment. Authentication cannot work until the environment variables are configured.
               </div>
             )}
 
@@ -85,15 +147,52 @@ function AuthForm() {
                   <input className="field" placeholder="Phone (e.g. 0712 345 678)" value={phone} onChange={e => setPhone(e.target.value)} required />
                 </>
               )}
-              <input className="field" type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
-              <input className="field" type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} />
+
+              {mode !== 'reset' && (
+                <input className="field" type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
+              )}
+
+              {(mode === 'login' || mode === 'signup' || mode === 'reset') && (
+                <input className="field" type="password" placeholder={mode === 'reset' ? 'New password' : 'Password'} value={password} onChange={e => setPassword(e.target.value)} required minLength={6} />
+              )}
+
+              {mode === 'reset' && (
+                <input className="field" type="password" placeholder="Confirm new password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required minLength={6} />
+              )}
+
               {error && <div className="notice" style={{ color: '#b3261e' }}>{error}</div>}
+              {success && <div className="notice">{success}</div>}
+
               <button className="btn btn-primary" type="submit" disabled={busy || notConfigured}>
-                {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
+                {busy ? 'Please wait…' :
+                 mode === 'login' ? 'Log in' :
+                 mode === 'signup' ? 'Create account' :
+                 mode === 'forgot' ? 'Send reset link' :
+                 'Save new password'}
               </button>
-              <button type="button" className="btn btn-secondary" onClick={() => { setError(''); setMode(mode === 'login' ? 'signup' : 'login') }}>
-                {mode === 'login' ? 'Need an account? Sign up' : 'Already have an account? Log in'}
-              </button>
+
+              {mode === 'login' && (
+                <>
+                  <button type="button" className="btn btn-secondary" onClick={() => { setError(''); setSuccess(''); setMode('forgot') }}>
+                    Forgot password?
+                  </button>
+                  <button type="button" className="btn btn-secondary" onClick={() => { setError(''); setSuccess(''); setMode('signup') }}>
+                    Need an account? Sign up
+                  </button>
+                </>
+              )}
+
+              {(mode === 'signup' || mode === 'forgot') && (
+                <button type="button" className="btn btn-secondary" onClick={() => { setError(''); setSuccess(''); setMode('login') }}>
+                  Back to log in
+                </button>
+              )}
+
+              {mode === 'reset' && (
+                <button type="button" className="btn btn-secondary" onClick={() => { setError(''); setSuccess(''); setMode('login') }}>
+                  Back to log in
+                </button>
+              )}
             </form>
           </div>
         </div>
