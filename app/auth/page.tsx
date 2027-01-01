@@ -35,17 +35,43 @@ function AuthForm() {
       return
     }
 
+    let active = true
+
     if (params.get('mode') === 'reset') setMode('reset')
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
+      if (event === 'PASSWORD_RECOVERY' && active) {
         setMode('reset')
         setError('')
         setSuccess('Choose a new password for your account.')
       }
     })
 
-    return () => subscription.subscription.unsubscribe()
+    async function handleRecoveryLink() {
+      const code = params.get('code')
+
+      if (code) {
+        const { error } = await supabase.auth.exchangeCodeForSession(code)
+        if (error && active) {
+          setError('This password reset link is invalid or expired. Please request a new one.')
+        }
+        return
+      }
+
+      const hash = new URLSearchParams(window.location.hash.slice(1))
+      const linkError = hash.get('error_description') || hash.get('error')
+
+      if (linkError && active) {
+        setError('This password reset link could not be verified. Please request a new one.')
+      }
+    }
+
+    handleRecoveryLink()
+
+    return () => {
+      active = false
+      subscription.subscription.unsubscribe()
+    }
   }, [params])
 
   async function submit(e: React.FormEvent) {
@@ -72,6 +98,15 @@ function AuthForm() {
       } else if (mode === 'reset') {
         if (password.length < 6) throw new Error('Your password must have at least 6 characters.')
         if (password !== confirmPassword) throw new Error('The passwords do not match.')
+
+        const tokenHash = params.get('token_hash')
+        if (tokenHash) {
+          const { error: verifyError } = await supabase.auth.verifyOtp({
+            token_hash: tokenHash,
+            type: 'recovery'
+          })
+          if (verifyError) throw verifyError
+        }
 
         const { error } = await supabase.auth.updateUser({ password })
         if (error) throw error
